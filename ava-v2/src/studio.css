@@ -1,0 +1,498 @@
+#about,
+#skills,
+#contact {
+  font-family: "Space Grotesk Variable", Arial, "PingFang SC", sans-serif;
+}
+.studio-title {
+  font:
+    400 clamp(56px, 9vw, 168px)/0.96 "Archivo Black",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.077em;
+  text-transform: uppercase;
+}
+#about {
+  text-align: center;
+  padding-block: clamp(140px, 14vw, 260px);
+  position: relative;
+}
+.intro-bio small,
+#skills small,
+#contact small {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  margin-bottom: 28px;
+}
+.intro-bio h2 {
+  margin: 0 0 40px;
+}
+.intro-bio p {
+  margin: auto;
+  width: min(54%, 620px);
+  font-weight: 400;
+  color: #cccbd1;
+  font-size: clamp(16px, 1.34vw, 24px);
+}
+.intro-bio .hi {
+  color: white;
+  font-weight: 500;
+  font-size: clamp(20px, 1.85vw, 34px);
+  margin-bottom: 12px;
+}
+.hi span {
+  color: #c3a7ff;
+  font-weight: 600;
+}
+.object {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1;
+  width: 14%;
+  background: url("/media/objects.png") 0 0 / 200% 200% no-repeat;
+  animation: drift 7s ease-in-out infinite;
+}
+.intro-bio {
+  position: relative;
+}
+.cursor {
+  left: 1%;
+  top: -10%;
+  rotate: 8deg;
+}
+.flower {
+  right: 1%;
+  top: 27%;
+  width: 17%;
+  background-position: 100% 0;
+  animation-delay: -3s;
+}
+.heart {
+  left: 8%;
+  top: 78%;
+  width: 10%;
+  background-position: 0 100%;
+  animation-delay: -5s;
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+.resume {
+  margin: 40px auto 0;
+  text-align: left;
+}
+.resume > summary {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  width: fit-content;
+  border: 1px solid #ffffff59;
+  border-radius: 48px;
+  padding: 16px 26px;
+  color: #f3f2f0;
+  transition: 0.3s;
+}
+.resume > summary:hover,
+.resume[open] > summary {
+  background: #c0a6ff;
+  color: #111;
+  border-color: transparent;
+}
+.resume:not([open]) > summary span:nth-child(2),
+.resume[open] > summary span:first-child {
+  display: none;
+}
+.resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+  border-block: 1px solid #333;
+  margin-top: 72px;
+  padding-block: 28px;
+}
+.resume-meta .channels {
+  margin: 0 0 0 auto;
+}
+.resume .experience {
+  margin-top: 64px;
+}
+.resume .experience details:not([open]) summary svg {
+  transform: none;
+}
+#work {
+  border: 0;
+}
+#skills {
+  background: #f4f2ec;
+  color: #100f11;
+  padding: max(138px, 10vw, 15svh) 0 clamp(90px, 9vw, 174px);
+  border-radius: clamp(24px, 4vw, 80px);
+}
+#skills small {
+  color: #605f65;
+  text-align: center;
+}
+#skills .studio-title {
+  text-align: center;
+  margin: 0 0 clamp(55px, 6vw, 112px);
+}
+.service {
+  border-top: 1px solid #babab7;
+}
+.service:last-child {
+  border-bottom: 1px solid #babab7;
+}
+.service button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 10% 1fr auto auto;
+  align-items: center;
+  gap: 2%;
+  padding: clamp(26px, 2.5vw, 46px) 0;
+  text-align: left;
+  position: relative;
+}
+.service .ordinal {
+  color: inherit;
+  font-size: clamp(22px, 3vw, 60px);
+}
+.discipline {
+  font-size: clamp(26px, 3.5vw, 66px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+.skill-cn {
+  font-size: clamp(14px, 1.1vw, 20px);
+  color: #525053;
+  margin-right: 2vw;
+}
+.service button > svg {
+  width: clamp(24px, 2.5vw, 48px);
+  height: auto;
+  transition: transform 0.35s;
+}
+.service button[aria-expanded="true"] > svg {
+  transform: rotate(45deg);
+}
+.service button:is(:hover, [aria-expanded="true"]) .ordinal {
+  color: #8553e1;
+}
+.skill-float {
+  position: absolute;
+  width: 18%;
+  height: auto;
+  aspect-ratio: 1.55;
+  left: 58%;
+  top: 50%;
+  opacity: 0;
+  transform: translate(var(--drift, 0), -45%) rotate(-6deg) scale(0.88);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.32s;
+  z-index: 2;
+  box-shadow: 0 10px 30px #14112b25;
+}
+@media (hover: hover) and (min-width: 901px) {
+  .service button:hover .skill-float {
+    opacity: 1;
+    transform: translate(var(--drift, 0), -50%) rotate(-6deg) scale(1);
+  }
+  .service:hover {
+    position: relative;
+    z-index: 1;
+  }
+}
+.skill-info:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6%;
+  padding: 0 5% 4% 12%;
+  animation: expand-info 0.32s ease-out;
+}
+.skill-info img {
+  width: 39%;
+}
+.skill-info p {
+  color: #484648;
+  font-weight: 400;
+}
+@keyframes expand-info {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #skills {
+      animation: open-paper linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    @keyframes open-paper {
+      from {
+        clip-path: inset(0 4% round 4vw);
+      }
+      to {
+        clip-path: inset(0 0 round 4vw);
+      }
+    }
+  }
+}
+#contact {
+  background: #090909;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  height: auto;
+  text-align: left;
+  padding-top: clamp(110px, 10vw, 200px);
+}
+.goodbye {
+  display: grid;
+  grid-template-columns: 70% 30%;
+  align-items: center;
+  margin-block: auto;
+  container-type: inline-size;
+}
+.goodbye .studio-title {
+  font-size: 9.1cqw;
+  margin: 0 0 4cqw;
+}
+.goodbye .studio-title span {
+  color: #b799ff;
+}
+.goodbye .talk {
+  width: fit-content;
+  font-size: clamp(15px, 1.32cqw, 24px);
+}
+.goodbye .channels {
+  justify-content: flex-start;
+  margin: 32px 0 0;
+  gap: clamp(15px, 2vw, 40px);
+}
+.farewell {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: size;
+}
+.farewell .avatar {
+  width: 91%;
+  height: 91%;
+  max-height: none;
+  top: 0;
+  left: 54%;
+}
+.hand {
+  background-position: 100% 100%;
+  width: 41%;
+  left: -9%;
+  bottom: 2%;
+  transform-origin: 52% 93%;
+  animation: none;
+  rotate: -16deg;
+}
+.goodbye:not([data-enter-pending]) .hand {
+  animation: wave-bye 1.55s ease-in-out 0.35s;
+}
+.farewell:hover .hand {
+  animation: wave-bye 1.55s ease-in-out infinite;
+}
+@keyframes wave-bye {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25%,
+  65% {
+    transform: rotate(-16deg);
+  }
+  45%,
+  83% {
+    transform: rotate(16deg);
+  }
+}
+.credits {
+  margin: clamp(70px, 7vw, 130px) auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.credits a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.credits a:hover {
+  color: #c4aaff;
+}
+.shapes {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 950px) {
+  .resume-meta .channels {
+    margin: 0;
+  }
+  .goodbye .channels {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  #about {
+    padding: clamp(164px, 22svh, 220px) 0 100px;
+  }
+  .intro-bio p {
+    width: 95%;
+    font-size: 15px;
+  }
+  .intro-bio .hi {
+    font-size: 20px;
+  }
+  .studio-title {
+    font-size: 12vw;
+  }
+  .cursor {
+    top: -9%;
+    width: 18%;
+  }
+  .flower {
+    top: -10%;
+    width: 19%;
+    right: 0;
+  }
+  .heart {
+    top: 103%;
+    width: 13%;
+    left: 1%;
+  }
+  .resume-meta {
+    gap: 14px;
+    font-size: 14px;
+    justify-content: space-between;
+    margin-top: 44px;
+  }
+  .resume-meta .channels {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .resume .experience {
+    margin-top: 44px;
+  }
+  .service button {
+    grid-template-columns: 12% 1fr auto;
+    gap: 6px;
+  }
+  .skill-cn {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13px;
+  }
+  .discipline {
+    font-size: clamp(18px, 5.4vw, 32px);
+  }
+  .skill-info:not([hidden]) {
+    display: grid;
+    gap: 18px;
+    padding: 0 0 28px 0;
+  }
+  .skill-info img {
+    width: 100%;
+  }
+  .goodbye {
+    display: flex;
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 28px;
+  }
+  .farewell {
+    width: min(52vw, 250px);
+  }
+  .goodbye .studio-title {
+    font-size: 13cqw;
+    margin-bottom: 32px;
+  }
+  .goodbye .talk {
+    margin: auto;
+  }
+  .goodbye .channels {
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .credits {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .object,
+  #contact .object,
+  .skill-info:not([hidden]) {
+    animation: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .cursor {
+    top: 0;
+  }
+  .heart {
+    top: 78%;
+  }
+  .intro-bio p {
+    width: 60%;
+  }
+}
+@media (max-width: 700px) {
+  .cursor,
+  .flower {
+    width: min(16%, 74px);
+    top: -12%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .intro-bio { view-timeline-name: --bio; }
+    .intro-bio .object {
+      animation-name: drift, bio-depth;
+      animation-duration: 7s, auto;
+      animation-iteration-count: infinite, 1;
+      animation-timing-function: ease-in-out, linear;
+      animation-fill-mode: none, both;
+      animation-timeline: auto, --bio;
+    }
+    .intro-bio .flower { animation-delay: -3s, 0s; --depth: -1; }
+    .intro-bio .heart { animation-delay: -5s, 0s; }
+    @keyframes bio-depth {
+      from { translate: 0 calc(var(--depth, 1) * min(2vw, 28px)); }
+      to { translate: 0 calc(var(--depth, 1) * max(-2vw, -28px)); }
+    }
+    #skills {
+      animation-timing-function: cubic-bezier(.25,.65,.35,1);
+      animation-range: entry 0% entry 58%;
+    }
+    .shapes {
+      animation: shape-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      transform-origin: bottom;
+    }
+    @keyframes shape-rise {
+      from { scale: 1 .82; }
+      to { scale: 1; }
+    }
+  }
+}

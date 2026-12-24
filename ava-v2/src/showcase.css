@@ -1,0 +1,372 @@
+/* Equal track halves keep the loop seam outside the visible area. */
+.film {
+  scroll-margin-top: clamp(78px, 11svh, 114px);
+  --gap: clamp(8px, 1vw, 20px);
+  display: grid;
+  gap: var(--gap);
+  overflow: clip;
+  padding: 5svh 0 0;
+}
+.film-row {
+  overflow: clip;
+}
+.film-track,
+.film-set {
+  display: flex;
+  width: max-content;
+}
+.film-set {
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+.film-track {
+  animation: film-roll 54s linear infinite;
+}
+.film-row:nth-child(2) .film-track {
+  animation-direction: reverse;
+  animation-delay: -6s;
+  animation-duration: 63s;
+}
+.film-row:is(:hover, :focus-within) .film-track {
+  animation-play-state: paused;
+}
+.film-set a {
+  display: block;
+  position: relative;
+  width: max(220px, 24vw);
+  aspect-ratio: 1.55;
+}
+.film-set a:nth-child(3n + 2) {
+  width: max(192px, 20vw);
+  aspect-ratio: auto;
+}
+.film-set a:nth-child(3n) {
+  width: max(275px, 28vw);
+  aspect-ratio: auto;
+}
+.film-set span {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #faf9f5;
+  color: #101011;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: 0.25s;
+}
+.film-set a:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transform: none;
+}
+@keyframes film-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: 100%;
+  border-radius: clamp(12px, 1.3vw, 24px);
+  background: #141414;
+}
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: scale 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.art-web {
+  background: linear-gradient(135deg, #aaa1d9, #39354f);
+}
+.art-web img {
+  object-fit: contain;
+}
+.art-web.view-detail {
+  background: #101019;
+}
+.art-web.view-detail img {
+  object-fit: cover;
+  transform: translateX(-39%) scale(2.05);
+}
+.art-ip {
+  background: linear-gradient(120deg, #b5dbd2, #638789);
+}
+.art-ip.view-detail img {
+  transform: scale(1.85) rotate(10deg);
+}
+.art-orbit.view-detail img {
+  transform: scale(1.8);
+  transform-origin: 50% 20%;
+}
+.art-pulse.view-detail img {
+  transform: scale(1.65);
+  transform-origin: 100% 65%;
+}
+.art-icon.view-detail img {
+  transform: scale(1.65) rotate(-12deg);
+}
+.runner-art {
+  background: linear-gradient(140deg, #ffe7bf, #ffc6a4);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.runner-art div {
+  height: 99%;
+  aspect-ratio: 1;
+  background: url("/media/goals/run-sheet.webp") 0 0 / 500% 500%;
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 20%, 30% 20%);
+  filter: drop-shadow(0 6px 5px #6c2c1f24);
+  transition: scale 0.65s;
+}
+a:hover .runner-art div {
+  scale: 1.04;
+}
+.film .runner-art div {
+  height: 125%;
+}
+.film .art-flux img {
+  object-position: 50% 65%;
+}
+
+.film-set a:hover img,
+.work-sheet:hover .art img {
+  scale: 1.04;
+}
+#work {
+  font-family: "Space Grotesk Variable", Arial, sans-serif;
+}
+#work h2 {
+  font:
+    400 clamp(42px, 7.3vw, 135px)/1 "Archivo Black",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  margin: 18px 0 clamp(40px, 6vw, 100px);
+}
+.work-stack {
+  --pin: clamp(86px, 12svh, 124px);
+  --strip: clamp(64px, 9svh, 106px);
+  --edge: clamp(12px, 1.4vw, 24px);
+  display: grid;
+  gap: clamp(22px, 4vh, 60px);
+  isolation: isolate;
+}
+.work-sheet {
+  position: sticky;
+  top: calc(var(--pin) + var(--index) * var(--strip));
+  background: #0c0c0d;
+  border: 1px solid #515155;
+  border-radius: clamp(18px, 2vw, 36px);
+  padding: 0 var(--edge) var(--edge);
+  display: block;
+}
+.work-sheet:is(:hover, :focus-visible) {
+  border-color: #a9a3ba;
+}
+.sheet-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 36px);
+  height: var(--strip);
+  padding-inline: clamp(2px, 0.6vw, 12px);
+}
+.sheet-title h3,
+.ordinal {
+  font:
+    400 clamp(22px, min(3.1vw, 4.6svh), 54px)/1 "Archivo Black",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+.ordinal {
+  color: #baa1ff;
+}
+.sheet-name {
+  color: #bdbcc3;
+  font-size: clamp(14px, 1.15vw, 20px);
+}
+.sheet-link {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border: 1px solid #67676a;
+  border-radius: 40px;
+  text-transform: uppercase;
+  font-size: clamp(11px, 0.9vw, 15px);
+  font-weight: 600;
+  transition: 0.3s;
+}
+.work-sheet:hover .sheet-link {
+  background: #f6f4ee;
+  color: #111;
+}
+.sheet-spread {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: var(--edge);
+  height: clamp(
+    280px,
+    calc(100svh - var(--pin) - 4 * var(--strip) - 7svh),
+    55vw
+  );
+}
+.sheet-spread .view-wide:not(.art-pulse) img {
+  object-fit: contain;
+}
+.sheet-spread .art-flux.view-wide {
+  background: linear-gradient(#fbd1e3, #fce3ee);
+}
+.sheet-spread .view-wide:is(.art-flux, .art-ip) img {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2%,
+    black 98%,
+    transparent
+  );
+  mask-size: contain;
+}
+.sheet-spread .art-ip.view-wide img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+.work-stack::after {
+  content: "";
+  height: 12svh;
+}
+
+.work-stack + .projects {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .work-stack {
+    --pin: clamp(84px, 11.5svh, 120px);
+    --strip: 64px;
+  }
+  .sheet-spread {
+    height: 36vw;
+  }
+  .sheet-name {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .work-stack {
+    --strip: 54px;
+    --edge: 9px;
+  }
+  .sheet-title h3,
+  .ordinal {
+    font-size: clamp(16px, 5vw, 24px);
+  }
+  .sheet-title {
+    gap: 10px;
+    padding-inline: 5px;
+  }
+  .sheet-link {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  .sheet-spread {
+    grid-template-columns: 1fr;
+    height: min(54vw, 43svh);
+  }
+  .sheet-spread .art + .art {
+    display: none;
+  }
+  .sheet-spread .art-ip img,
+  .sheet-spread .art-web img {
+    object-fit: cover;
+  }
+}
+@media (max-height: 610px) {
+  .work-stack {
+    --strip: 50px;
+    --pin: 80px;
+  }
+  .sheet-spread {
+    height: 34svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-track {
+    animation: none;
+  }
+  .film-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .film-set[aria-hidden="true"] {
+    display: none;
+  }
+  .work-sheet {
+    position: relative;
+    top: auto;
+  }
+  .work-stack::after {
+    display: none;
+  }
+}
+
+/* Scroll adds a small offset independently of the continuous film loop. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .film {
+      view-timeline-name: --gallery;
+    }
+    .film-set {
+      animation: gallery-shift linear both;
+      animation-timeline: --gallery;
+    }
+    .film-row:nth-child(2) .film-set {
+      animation-direction: reverse;
+    }
+    @keyframes gallery-shift {
+      from { translate: 0 0; }
+      to { translate: -5vw 0; }
+    }
+  }
+
+  /* The next sheet drives the previous one, including when scrolling back. */
+  @supports (timeline-scope: --card) and (animation-timeline: view()) {
+    .work-stack {
+      timeline-scope: --second, --third, --fourth;
+    }
+    .work-sheet {
+      /* Use the last 30svh before this sheet pins, even on tall phones. */
+      view-timeline-inset: 0 calc(100% - var(--pin) - var(--index) * var(--strip) - 30svh);
+    }
+    .work-sheet:nth-child(2) { view-timeline-name: --second; }
+    .work-sheet:nth-child(3) { view-timeline-name: --third; }
+    .work-sheet:nth-child(4) { view-timeline-name: --fourth; }
+    .work-sheet:not(:last-child) {
+      transform-origin: center top;
+      animation: settle-card linear both;
+      animation-range: entry-crossing 0% entry-crossing 30svh;
+    }
+    .work-sheet:nth-child(1) { animation-timeline: --second; }
+    .work-sheet:nth-child(2) { animation-timeline: --third; }
+    .work-sheet:nth-child(3) { animation-timeline: --fourth; }
+    @keyframes settle-card {
+      from { scale: 1; }
+      to { scale: .978; }
+    }
+  }
+}

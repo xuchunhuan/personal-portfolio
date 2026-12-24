@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+<defs>
+<radialGradient id="bg" cx=".35" cy=".2" r="1"><stop stop-color="#c3e9e0"/><stop offset="1" stop-color="#537879"/></radialGradient>
+<radialGradient id="shell" cx=".3" cy=".1" r=".92"><stop stop-color="white"/><stop offset=".65" stop-color="#e0ebe8"/><stop offset="1" stop-color="#789398"/></radialGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#547073"/><stop offset=".55" stop-color="#101d22"/><stop offset="1" stop-color="#203b3c"/></linearGradient>
+</defs>
+<rect width="720" height="480" fill="url(#bg)"/>
+<g transform="rotate(-10 360 260)" fill="url(#shell)">
+<rect x="242" y="330" width="236" height="280" rx="117"/>
+<rect x="150" y="186" width="420" height="108" rx="48"/>
+<path d="M357 120V54" stroke="#40555b" stroke-width="12"/><circle cx="357" cy="48" r="26"/>
+<rect x="175" y="95" width="370" height="282" rx="134"/>
+<rect x="211" y="146" width="298" height="184" rx="90" fill="url(#glass)" stroke="#829998" stroke-width="5"/>
+<path d="M294 214v44m132-44v44" stroke="#92ffe1" stroke-width="25" stroke-linecap="round"/>
+<path d="M343 265q17 20 34 0" fill="none" stroke="#92ffe1" stroke-width="8" stroke-linecap="round"/>
+<circle cx="360" cy="432" r="20" fill="#243b41"/><circle cx="360" cy="432" r="10" fill="#92ffe1"/>
+</g></svg>
