@@ -1,3 +1,4 @@
+import { BackToProjects } from "./ProjectLink";
 import usePageEntrance from "./usePageEntrance";
 import GoalMotion from "./GoalMotion";
 import React, { useLayoutEffect, useEffect, useState } from "react";
@@ -6,7 +7,6 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Link,
   useParams,
   useLocation,
   Navigate,
@@ -14,6 +14,7 @@ import {
 import {
   ArrowUpRight,
   ArrowLeft,
+  ArrowUp,
   Menu,
   X,
   Copy,
@@ -180,12 +181,20 @@ function About() {
 }
 
 function Home() {
+  const [saved] = useState(() => history.state?.portfolio);
   useLayoutEffect(() => {
+    if (saved) {
+      document.querySelectorAll("#about details").forEach((el, i) => {
+        el.open = saved.expanded[i];
+      });
+      window.scrollTo({ top: saved.y, behavior: "instant" });
+      return;
+    }
     document
       .getElementById(location.hash.slice(1) || "home")
       ?.scrollIntoView({ behavior: "instant" });
   }, []);
-  usePageEntrance("home");
+  usePageEntrance("home", { restored: !!saved });
   return (
     <>
       <Header />
@@ -205,23 +214,23 @@ function Home() {
 
 function Detail() {
   const { id } = useParams();
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
   const w = works.find((item) => item.id === id);
   useLayoutEffect(() => {
     const target = hash === "#goals" && document.getElementById("goals");
     if (target) target.scrollIntoView({ block: "center", behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [id, hash]);
-  usePageEntrance(id);
+  usePageEntrance(id, { fromProjects: state?.fromProjects });
   if (!w) return <Navigate replace to="/#work" />;
   if (w.slides) {
     return (
       <main className="case-study" aria-label={w.name}>
         <div className="case-nav">
-          <Link to="/#work">
+          <BackToProjects>
             <ArrowLeft size={18} />
             精选作品
-          </Link>
+          </BackToProjects>
           <span>{w.name}</span>
         </div>
         {w.slides.map((slide, index) => (
@@ -230,15 +239,15 @@ function Detail() {
             id={slide.src === "/media/75-soft/03.png" ? "goals" : undefined}
             key={slide.src}
           >
-            <img {...slide} alt={`${w.name} · 第 ${index + 1} 页`} />
+            <img data-project-cover={index === 0 ? "" : undefined} {...slide} alt={`${w.name} · 第 ${index + 1} 页`} />
             {slide.src === "/media/75-soft/03.png" && <GoalMotion />}
           </div>
         ))}
         <div className="case-nav">
-          <Link to="/#work">
+          <BackToProjects>
             <ArrowLeft size={18} />
             精选作品
-          </Link>
+          </BackToProjects>
           <button onClick={() => window.scrollTo({ top: 0 })}>
             返回顶部 <ArrowUp size={18} />
           </button>
@@ -248,23 +257,24 @@ function Detail() {
   }
   return (
     <main className="wrap detail">
-      <Link to="/#work">
+      <BackToProjects>
         <ArrowLeft size={18} />
         精选作品
-      </Link>
+      </BackToProjects>
       <h1>{w.name}</h1>
       <small>
         {w.type}
         {w.year && " / " + w.year}
       </small>
       <p>{w.description}</p>
-      <img src={w.image} alt={w.name} />
+      <img data-project-cover="" src={w.image} alt={w.name} />
     </main>
   );
 }
 
+history.scrollRestoration = "manual";
 createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
+  <BrowserRouter useTransitions={false}>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/work/:id" element={<Detail />} />

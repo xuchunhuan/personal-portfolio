@@ -1,3 +1,4 @@
+import { ProjectLink } from "./ProjectLink";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { works } from "./content";
@@ -73,7 +74,7 @@ export function Gallery() {
 function Feature({ id, index }) {
   const work = projects[id];
   return (
-    <Link
+    <ProjectLink
       to={"/work/" + id}
       className="work-sheet"
       style={{ "--index": index }}
@@ -90,7 +91,7 @@ function Feature({ id, index }) {
         <Artwork id={id} view="wide" />
         <Artwork id={id} view={id === "flux" ? "goals" : "detail"} />
       </div>
-    </Link>
+    </ProjectLink>
   );
 }
 
@@ -108,7 +109,7 @@ export function Projects() {
         {works
           .filter((w) => w.layout === "compact")
           .map((w) => (
-            <Link className="compact" key={w.id} to={"/work/" + w.id}>
+            <ProjectLink className="compact" key={w.id} to={"/work/" + w.id}>
               <div className="cover">
                 <img loading="lazy" src={w.image} alt={w.name} />
               </div>
@@ -116,7 +117,7 @@ export function Projects() {
                 <h3>{w.category}</h3>
                 <ArrowUpRight />
               </div>
-            </Link>
+            </ProjectLink>
           ))}
       </div>
     </section>

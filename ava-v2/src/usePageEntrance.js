@@ -26,10 +26,15 @@ const modules = [
 ].join(", ");
 
 // Stagger only modules that enter together. Each module is observed once.
-export default function usePageEntrance(page) {
+export default function usePageEntrance(page, { restored, fromProjects } = {}) {
   useLayoutEffect(() => {
     if (motion.matches) return;
-    const elements = Array.from(document.querySelectorAll(modules));
+    const elements = Array.from(document.querySelectorAll(modules)).filter(el => {
+      if (restored) return el.getBoundingClientRect().top >= innerHeight;
+      // Keep the shared cover and its surrounding content visible during capture.
+      if (fromProjects) return el.matches(".case-slide") && !el.querySelector("[data-project-cover]");
+      return true;
+    });
     const animations = new Set();
     const home = page === "home";
     const threshold = home ? 0.025 : 0.1;
@@ -103,5 +108,5 @@ export default function usePageEntrance(page) {
       for (const animation of animations) animation.cancel();
       for (const el of elements) el.removeAttribute("data-enter-pending");
     };
-  }, [page]);
+  }, [page, restored, fromProjects]);
 }

@@ -1,0 +1,23 @@
+[data-project-cover] {
+  view-transition-name: project-cover;
+}
+::view-transition-group(project-cover) {
+  animation-duration: 540ms;
+  animation-timing-function: cubic-bezier(.22, .72, .22, 1);
+  z-index: 1;
+}
+::view-transition-image-pair(project-cover) {
+  overflow: clip;
+  border-radius: 12px;
+}
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  animation-duration: 420ms;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}
