@@ -23,15 +23,17 @@ jobs:
           node-version: 24
       - uses: actions/configure-pages@v5
       - run: npm ci
+        working-directory: ava-v2
       - name: Build portfolio for Pages
+        working-directory: ava-v2
         run: |
           base="/${GITHUB_REPOSITORY#*/}"
           sed -i "s|/media/|$base/media/|g" src/*.js src/*.jsx
-          sed -i "s|<BrowserRouter>|<BrowserRouter basename=\"$base\">|;s|href=\"/#home\"|href=\"$base/#home\"|" src/main.jsx
+          sed -i "s|<BrowserRouter |<BrowserRouter basename=\"$base\" |" src/main.jsx
           npm run build -- --base="$base/"
           cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ava-v2/dist
       - id: deploy
         uses: actions/deploy-pages@v4
